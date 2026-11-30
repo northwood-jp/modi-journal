@@ -1,5 +1,5 @@
 """コーデ候補シートとやり取りして、①候補画像を作る ②採用されたものを公開する"""
-import io, json, os, re, time, requests
+import datetime, io, json, os, re, time, requests
 from PIL import Image
 import coord_lib
 
