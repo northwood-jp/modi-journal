@@ -1,7 +1,4 @@
-165523814 http://image.moshimo.com/item_image/0195702007527/1/x.jpg
-165536201 http://image.moshimo.com/item_image/0195702008527/1/l.jpg
-165561595 http://image.moshimo.com/item_image/0195702010371/1/x.jpg
-165669696 http://image.moshimo.com/item_image/0020002002362/1/l.jpg
-165531698 http://image.moshimo.com/item_image/0195702010370/1/x.jpg
-# retry
-# retry2
+165671772 http://image.moshimo.com/item_image/0195702012238/1/x.jpg
+165526351 http://image.moshimo.com/item_image/0195702006789/1/x.jpg
+165671758 http://image.moshimo.com/item_image/0195702012244/1/x.jpg
+165523672 http://image.moshimo.com/item_image/0195702009175/1/x.jpg
