@@ -31,6 +31,48 @@ def read_post(path):
     return meta
 
 
+# ===== イメージ写真（Pixabay）=====
+# 記事の「景色」を伝える写真だけ。人・兵士・武器・ロゴ・服が写った写真は外す（誤解を招かないように）
+PHOTO_NG = {'person', 'people', 'man', 'men', 'woman', 'women', 'girl', 'boy', 'child', 'children', 'kid', 'face',
+            'portrait', 'model', 'soldier', 'soldiers', 'army', 'military', 'uniform', 'war', 'gun', 'guns', 'weapon',
+            'rifle', 'tank', 'logo', 'brand', 'police', 'flag', 'fashion', 'jacket', 'coat', 'clothes', 'clothing'}
+
+
+def photo(slug):
+    """イメージ写真のファイルの場所を返す（なければ ''）。初回だけ Pixabay で探して images/photo/ に保存"""
+    path = os.path.join('images', 'photo', slug + '.jpg')
+    if os.path.exists(path):
+        return path
+    queries = json.load(open('photos.json', encoding='utf-8')) if os.path.exists('photos.json') else {}
+    key = os.environ.get('PIXABAY_KEY', '')
+    q = queries.get(slug)
+    if not (key and q):
+        return ''
+    try:
+        import requests
+        from io import BytesIO
+        from PIL import Image
+        r = requests.get('https://pixabay.com/api/', params={'key': key, 'q': q, 'image_type': 'photo',
+                         'orientation': 'horizontal', 'safesearch': 'true', 'per_page': 60, 'min_width': 1200}, timeout=30)
+        for hit in r.json().get('hits', []):
+            tags = {t.strip().lower() for t in hit.get('tags', '').split(',')}
+            words = set(' '.join(tags).split())
+            if tags & PHOTO_NG or words & PHOTO_NG:
+                continue
+            im = Image.open(BytesIO(requests.get(hit['largeImageURL'], timeout=60).content)).convert('RGB')
+            im.thumbnail((1400, 1400))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            im.save(path, 'JPEG', quality=85)
+            cp = os.path.join('images', 'photo', 'credits.json')
+            log = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
+            log[slug] = {'page': hit.get('pageURL'), 'user': hit.get('user'), 'tags': hit.get('tags')}
+            json.dump(log, open(cp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            return path
+    except Exception as e:
+        print('イメージ写真を取れませんでした：', slug, e)
+    return ''
+
+
 _CARD = {}
 
 
@@ -148,11 +190,17 @@ def main():
         sources = ('<div class="src"><h3>参考にした資料</h3><p>%s</p></div>' % esc(p['sources'])) if p.get('sources') else ''
         others = [q for q in posts if q is not p][:3]
         more = ''.join('<li><a href="/%s/">%s</a></li>' % (q['slug'], esc(q['title'])) for q in others)
-        content = '''<article><img class="hero" src="/images/%s" alt="%s">
-<p class="meta">MoDi COLUMN No.%s ・ %s</p><h1>%s</h1>
+        ph = photo(p['slug'])
+        fig = ''
+        if ph:
+            os.makedirs(OUT + '/images/photo', exist_ok=True)
+            shutil.copy(ph, OUT + '/images/photo/' + os.path.basename(ph))
+            fig = '<figure class="photo"><img src="/images/photo/%s" alt="" loading="lazy"><figcaption>イメージ写真</figcaption></figure>' % os.path.basename(ph)
+        content = ('''<article><img class="hero" src="/images/%s" alt="%s">
+<p class="meta">MoDi COLUMN No.%s ・ %s</p><h1>%s</h1>''' + fig.replace('%', '%%') + '''
 <div class="body">%s</div>%s
 <p class="note">※MoDiの商品は、元ネタとなった軍の服のレプリカ・デッドストックで、各ブランドの商品ではありません。</p>
-<div class="more"><h3>あわせて読みたい</h3><ul>%s</ul></div></article>''' % (
+<div class="more"><h3>あわせて読みたい</h3><ul>%s</ul></div></article>''') % (
             img_name, esc(p['title']), esc(p.get('no', '')), p['date_obj'].strftime('%Y.%m.%d'),
             esc(p['title']), body_html(p['body']), sources, more)
         os.makedirs(OUT + '/' + p['slug'], exist_ok=True)

@@ -1,0 +1,23 @@
+{
+  "_説明": "記事ごとの「イメージ写真」の検索の言葉（Pixabay）。人・兵士・武器・ロゴが写った写真は自動で外す。選んだ写真は images/photo/ に保存され、以後は変わらない。変えたいときはその写真を消すと、次の組み立てで選び直す",
+  "2026-11-05-flight": "vintage airplane airfield",
+  "2026-11-05-france": "khaki canvas fabric texture",
+  "2026-11-05-m65": "autumn forest path",
+  "2026-11-06-camo1": "swiss alps mountains",
+  "2026-11-11-cold": "snowy forest winter",
+  "2026-11-11-leather": "propeller airplane vintage",
+  "2026-11-11-margiela": "paris rooftops",
+  "2026-11-12-camo2": "jungle rainforest",
+  "2026-11-14-raindrop": "rain drops window",
+  "2026-11-19-m47-pants": "french village street",
+  "2026-11-21-designer-ma1": "airplane wing sky",
+  "2026-11-24-afghan-stole": "desert dunes",
+  "2026-11-25-n1-deck-jacket": "ship deck sea winter",
+  "2026-11-26-size-guide": "measuring tape fabric",
+  "2026-11-28-rebel-and-essence": "vintage motorcycle",
+  "2026-12-01-army-cook": "cast iron pots kitchen",
+  "2026-12-03-designer-m65": "city street rain night",
+  "2026-12-05-designer-helmet-bag": "vintage aircraft cockpit",
+  "2026-12-08-m52-chino-pants": "morocco desert",
+  "2026-12-10-m65-fishtail-parka": "london street rain"
+}

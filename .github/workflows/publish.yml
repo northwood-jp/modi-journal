@@ -32,6 +32,8 @@ jobs:
           GAS_TOKEN: ${{ secrets.GAS_TOKEN }}
         run: python fetch_posts.py
       - name: サイトを作る
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
         run: python build.py
       - name: 記事とトップ画像を保存する
         run: |
