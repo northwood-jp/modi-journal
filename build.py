@@ -35,7 +35,8 @@ def read_post(path):
 # 記事の「景色」を伝える写真だけ。人・兵士・武器・ロゴ・服が写った写真は外す（誤解を招かないように）
 PHOTO_NG = {'person', 'people', 'man', 'men', 'woman', 'women', 'girl', 'boy', 'child', 'children', 'kid', 'face',
             'portrait', 'model', 'soldier', 'soldiers', 'army', 'military', 'uniform', 'war', 'gun', 'guns', 'weapon',
-            'rifle', 'tank', 'logo', 'brand', 'police', 'flag', 'fashion', 'jacket', 'coat', 'clothes', 'clothing'}
+            'rifle', 'tank', 'logo', 'brand', 'police', 'flag', 'fashion', 'jacket', 'coat', 'clothes', 'clothing',
+            'pilot', 'shop', 'store', 'neon', 'sign', 'signage', 'advertising', 'bmw', 'harley'}
 
 
 def photo(slug):
