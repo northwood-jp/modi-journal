@@ -36,7 +36,7 @@ def read_post(path):
 PHOTO_NG = {'person', 'people', 'man', 'men', 'woman', 'women', 'girl', 'boy', 'child', 'children', 'kid', 'face',
             'portrait', 'model', 'soldier', 'soldiers', 'army', 'military', 'uniform', 'war', 'gun', 'guns', 'weapon',
             'rifle', 'tank', 'logo', 'brand', 'police', 'flag', 'fashion', 'jacket', 'coat', 'clothes', 'clothing',
-            'pilot', 'shop', 'store', 'neon', 'sign', 'signage', 'advertising', 'bmw', 'harley'}
+            'pilot', 'shop', 'store', 'neon', 'sign', 'signage', 'advertising', 'bmw', 'harley', 'airline', 'airliner', 'airport', 'louvre', 'pyramid'}
 
 
 def photo(slug):
