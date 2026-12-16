@@ -15,10 +15,12 @@ def fit(d, text, path, size, maxw):
     return f(path, size)
 
 
-def _shadow_paste(canvas, item, box_h, center, angle):
+def _shadow_paste(canvas, item, box_h, center, angle, max_w=None):
     """切り抜きを高さ box_h にそろえて、影をつけて置く"""
     item = item.crop(item.getbbox())
     r = box_h / item.height
+    if max_w:
+        r = min(r, max_w / item.width)          # 横に広い服（シャツなど）が文字にかぶらないように
     it = item.resize((max(1, int(item.width * r)), box_h), Image.LANCZOS).rotate(angle, expand=True, resample=Image.BICUBIC)
     x, y = int(center[0] - it.width / 2), int(center[1] - it.height / 2)
     pad = 50
@@ -77,6 +79,6 @@ def make(no, title_lines, sub, fn, cutouts=None):
             spots = [(left + 75, ty + th // 2 - 30, 360, -6), (right - 70, ty + th // 2 - 20, 350, 5), (mid + 3, ty + th // 2 + 35, 340, -1)]
         for item, (x, y, h, ang) in zip(cutouts, spots):
             h = min(h, 2 * (H - 30 - y), 2 * (y - 18))   # 上下にはみ出さない
-            _shadow_paste(canvas, item, h, (x, y), ang)
+            _shadow_paste(canvas, item, h, (x, y), ang, max_w=2 * (x - (tx + cw - 40)))
         im = canvas.convert('RGB')
     im.save(fn)

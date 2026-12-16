@@ -58,7 +58,7 @@ def _place(im, box, cw, cutouts):
         spots = [(left + 75, ty + th // 2 - 30, 360, -6), (right - 70, ty + th // 2 - 20, 350, 5), (mid + 3, ty + th // 2 + 35, 340, -1)]
     for item, (x, y, h, ang) in zip(cutouts, spots):
         h = min(h, 2 * (H - 30 - y), 2 * (y - 18))
-        _shadow_paste(canvas, item, h, (x, y), ang)
+        _shadow_paste(canvas, item, h, (x, y), ang, max_w=2 * (x - (tx + cw - 40)))
     return canvas.convert('RGB')
 
 
