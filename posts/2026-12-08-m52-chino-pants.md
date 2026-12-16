@@ -5,6 +5,7 @@ no: 19
 heading: M52 チノパンツ
 subtitle: フランス陸軍が残した、もっとも完成されたチノ
 items: 165671789
+banner_items: 165671789-khaki
 sources: universal-surplus.com「The Chino Pants」/ blightymilitaria.com（実物解説）/ vieuxetnouveau-shop.com（実物解説）
 ---
 ## フランス陸軍が採用した制服の背景

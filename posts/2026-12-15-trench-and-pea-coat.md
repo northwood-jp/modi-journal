@@ -4,7 +4,7 @@ date: 2026-12-15
 no: 22
 heading: 冬の定番コート
 subtitle: トレンチもピーコートも、もとは軍服
-items: 1.64843736166818e+26
+items: 164843736,166818447,165531714
 sources: Smithsonian Magazine「The Classy Rise of the Trench Coat」／V&A Blog「Trench coats: from real mud to Nostalgia of Mud」／Wikipedia「Trench coat」「Pea coat」／Analog/Shift「A Brief History of the Peacoat」／Tokyo Art Beat「ミリタリーウエアはファッションにいかに引用されてきたか？」（2025年9月）
 ---
 冬の街を歩くと、トレンチコートやピーコートを着た人をよく見かけます。通勤にも休日にも合わせやすい、大人の定番のコートです。けれどこの2つは、どちらも軍のために生まれた服でした。

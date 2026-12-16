@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: 必要な部品を入れる
-        run: pip install pillow requests numpy
+        run: pip install pillow requests numpy scipy "rembg[cpu]"
       - name: 下書きシートから記事を取り込む
         env:
           GAS_URL: ${{ secrets.GAS_URL }}
@@ -34,12 +34,13 @@ jobs:
       - name: サイトを作る
         env:
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          GAS_URL: ${{ secrets.GAS_URL }}
         run: python build.py
       - name: 記事とトップ画像を保存する
         run: |
           git config user.name "modi-bot"
           git config user.email "modi-bot@users.noreply.github.com"
-          git add posts images || true
+          git add posts images raw || true
           git diff --cached --quiet || (git commit -m "記事を取り込み [skip ci]" && git push)
       - name: スプレッドシートに知らせる
         env:

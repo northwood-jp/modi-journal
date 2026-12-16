@@ -176,13 +176,19 @@ def main():
         shutil.copy('CNAME', OUT + '/CNAME')
     os.makedirs(OUT + '/images', exist_ok=True)
 
-    import header
+    import header, item_cutout
     for p in posts:
         img_name = p['slug'] + '.png'
         src = os.path.join('images', img_name)
         if not os.path.exists(src):
             os.makedirs('images', exist_ok=True)
-            header.make(int(p.get('no', 0)), [p.get('heading', p['title'])], p.get('subtitle', ''), src)
+            # 記事で紹介している商品の切り抜きを、右側に置く（banner_items があればそちら＝色違いの指定など）
+            ids = [x.strip() for x in p.get('banner_items', '').split(',') if x.strip()] or p['items']
+            cuts = []
+            for i in ids[:3]:
+                info = product(i.split('-')[0])
+                cuts.append(item_cutout.get(i, info['img'] if info else ''))
+            header.make(int(p.get('no', 0)), [p.get('heading', p['title'])], p.get('subtitle', ''), src, cuts)
         shutil.copy(src, OUT + '/images/' + img_name)
         p['image'] = SITE + '/images/' + img_name
         p['url'] = SITE + '/' + p['slug'] + '/'
@@ -243,16 +249,44 @@ document.querySelector('.coords').insertAdjacentElement('afterend',back);})();</
     # トップのスライドショーとInstagram用の一覧（新しい順）
     feed = [{'title': p['title'], 'url': p['url'], 'image': p['image'], 'date': p['date_obj'].isoformat(),
              'no': p.get('no', ''), 'slug': p['slug'], 'summary': p['desc'], 'items': p['items']} for p in posts]
-    # スライドショー用：記事の2番目に「コーデ提案を更新しました」のバナーを入れる
-    slides = [{'title': f['title'], 'url': f['url'], 'image': f['image']} for f in feed[:4]]
+    # スライドショー：①最新のコーデ ②最新のジャーナル ③新着・再入荷 ④名作から探す ⑤はじめての方へ
+    import banners
+    cfg = json.load(open('slides_config.json', encoding='utf-8')) if os.path.exists('slides_config.json') else {}
+    os.makedirs(OUT + '/slides', exist_ok=True)
+    slides = []
     if os.path.exists('static/coords.json'):
         import coord_banner
         last = json.load(open('static/coords.json', encoding='utf-8'))['coords'][-1]
         os.makedirs(OUT + '/coords', exist_ok=True)
         coord_banner.make('static/%s.jpg' % last['id'], 'static/dr-modi-icon.png', last['id'], last['title'],
                           OUT + '/coords/banner-%s.jpg' % last['id'])
-        slides.insert(1, {'title': 'Dr.MoDiのコーディネート提案を更新しました', 'url': SITE + '/coords/',
-                          'image': SITE + '/coords/banner-%s.jpg' % last['id']})
+        slides.append({'title': 'Dr.MoDiのコーディネート提案を更新しました', 'url': SITE + '/coords/',
+                       'image': SITE + '/coords/banner-%s.jpg' % last['id']})
+    if feed:
+        slides.append({'title': feed[0]['title'], 'url': feed[0]['url'], 'image': feed[0]['image']})
+    try:   # 新着：GASがまとめている「新着」から3点（ショップのトップの新着と同じ）
+        import requests
+        home = requests.get(os.environ['GAS_URL'], timeout=60).json() if os.environ.get('GAS_URL') else {}
+        news = (home.get('newItems') or [])[:3]
+        if len(news) < 3:
+            news += [x for x in (home.get('restock') or []) if x not in news][:3 - len(news)]
+        cuts = [item_cutout.get(str(x['id']), x.get('img', '')) for x in news]
+        if any(cuts):
+            banners.new_arrivals(cuts, OUT + '/slides/new.jpg')
+            slides.append({'title': '新着・再入荷', 'url': cfg.get('new_url', SHOP + '/'), 'image': SITE + '/slides/new.jpg'})
+    except Exception as e:
+        print('新着のバナーは作れませんでした:', e)
+    try:
+        cuts = []
+        for i in cfg.get('masterpiece_items', []):
+            info = product(i.split('-')[0])
+            cuts.append(item_cutout.get(i, info['img'] if info else ''))
+        banners.masterpiece(cuts, OUT + '/slides/masterpiece.jpg')
+        slides.append({'title': '名作から探す', 'url': cfg.get('masterpiece_url', SHOP + '/'), 'image': SITE + '/slides/masterpiece.jpg'})
+    except Exception as e:
+        print('名作のバナーは作れませんでした:', e)
+    banners.first_guide(OUT + '/slides/beginner.jpg')
+    slides.append({'title': 'はじめての方へ', 'url': cfg.get('beginner_url', SHOP + '/about'), 'image': SITE + '/slides/beginner.jpg'})
     # コーデ用のRSS（ピンタレストの自動ピン用）。1コーデ＝1アイテム、画像はenclosureと本文の両方に入れる
     if os.path.exists('static/coords.json'):
         import email.utils, datetime as _dt
