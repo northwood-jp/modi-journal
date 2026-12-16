@@ -184,6 +184,8 @@ def main():
             os.makedirs('images', exist_ok=True)
             # 記事で紹介している商品の切り抜きを、右側に置く（banner_items があればそちら＝色違いの指定など）
             ids = [x.strip() for x in p.get('banner_items', '').split(',') if x.strip()] or p['items']
+            if ids == ['none']:
+                ids = []          # banner_items: none ＝ 文字だけのバナー
             cuts = []
             for i in ids[:3]:
                 info = product(i.split('-')[0])
@@ -267,9 +269,8 @@ document.querySelector('.coords').insertAdjacentElement('afterend',back);})();</
     try:   # 新着：GASがまとめている「新着」から3点（ショップのトップの新着と同じ）
         import requests
         home = requests.get(os.environ['GAS_URL'], timeout=60).json() if os.environ.get('GAS_URL') else {}
-        news = (home.get('newItems') or [])[:3]
-        if len(news) < 3:
-            news += [x for x in (home.get('restock') or []) if x not in news][:3 - len(news)]
+        news = (home.get('newItems') or [])[:6]   # 色が近い物を外しても3点残るよう、多めに渡す
+        news += [x for x in (home.get('restock') or []) if x not in news][:max(0, 6 - len(news))]
         cuts = [item_cutout.get(str(x['id']), x.get('img', '')) for x in news]
         if any(cuts):
             banners.new_arrivals(cuts, OUT + '/slides/new.jpg')

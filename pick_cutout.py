@@ -68,3 +68,29 @@ def pick(cutouts):
         if s is not None and s > bs:
             best, bs = t, s
     return best
+
+
+def avg_color(im):
+    a = np.asarray(im.convert('RGBA')).astype(int)
+    m = a[..., 3] > 128
+    return a[..., :3][m].mean(0) if m.any() else np.zeros(3)
+
+
+def color_dist(c1, c2):
+    """色の近さ。明るさの差より、色みの差（赤緑・黄青）を重く見る"""
+    def f(c):
+        r, g, b = c
+        return np.array([(r + g + b) / 3, r - g, (r + g) / 2 - b])
+    x = np.abs(f(c1) - f(c2))
+    return x[0] * 0.5 + (x[1] + x[2]) * 2
+
+
+def drop_similar(cutouts, limit=30):
+    """同じような色の物を重ねると何かわからなくなるので、前の物と色が近い物は外す（ケンさん 2026-12-16）"""
+    out = []
+    for c in cutouts:
+        if c is None:
+            continue
+        if all(color_dist(avg_color(c), avg_color(o)) > limit for o in out):
+            out.append(c)
+    return out

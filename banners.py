@@ -4,6 +4,7 @@
 ・はじめての方へ first_guide(fn)"""
 import random
 from PIL import Image, ImageDraw
+import pick_cutout
 from header import f, fit, SERIF, SANS, _shadow_paste
 
 W, H = 1200, 630
@@ -55,15 +56,18 @@ def _place(im, box, cw, cutouts):
     elif n == 2:
         spots = [(left + 115, ty + th // 2 - 15, 470, -6), (right - 110, ty + th // 2 + 10, 450, 5)]
     else:
-        spots = [(left + 75, ty + th // 2 - 30, 360, -6), (right - 70, ty + th // 2 - 20, 350, 5), (mid + 3, ty + th // 2 + 35, 340, -1)]
+        spots = [(left + 75, ty + th // 2 - 30, 360, -6), (right - 70, ty + th // 2 - 20, 350, 5), (mid + 3, ty + th // 2 + 65, 340, -1)]
     for item, (x, y, h, ang) in zip(cutouts, spots):
         h = min(h, 2 * (H - 30 - y), 2 * (y - 18))
-        _shadow_paste(canvas, item, h, (x, y), ang, max_w=2 * (x - (tx + cw - 40)))
+        tw_ = 2 * (x - (tx + cw - 40))
+        if n > 1:
+            tw_ = min(tw_, int(h * 0.62))   # 2点以上は横幅でそろえる＝丈の長さのちがいがそのまま見える
+        _shadow_paste(canvas, item, h, (x, y), ang, max_w=tw_)
     return canvas.convert('RGB')
 
 
 def new_arrivals(cutouts, fn):
-    cutouts = [c for c in cutouts if c is not None][:3]
+    cutouts = pick_cutout.drop_similar(cutouts)[:3]
     im, d, box = _base(101)
     cw = 620 if cutouts else box[2]
     _text_block(d, box, cw, 'NEW ARRIVAL', ['新着・再入荷'], '今週、MoDi に入った軍モノたち', 'SHOP NOW  →')
@@ -73,7 +77,7 @@ def new_arrivals(cutouts, fn):
 
 
 def masterpiece(cutouts, fn):
-    cutouts = [c for c in cutouts if c is not None][:3]
+    cutouts = pick_cutout.drop_similar(cutouts)[:3]
     im, d, box = _base(102)
     cw = 620 if cutouts else box[2]
     _text_block(d, box, cw, 'MASTERPIECE', ['名作から探す'], 'M-65、M52、ピーコート。軍が生んだ定番', 'SHOP BY CLASSIC  →')

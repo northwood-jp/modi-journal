@@ -36,7 +36,8 @@ def _shadow_paste(canvas, item, box_h, center, angle, max_w=None):
 
 def make(no, title_lines, sub, fn, cutouts=None):
     W, H = 1200, 630
-    cutouts = [c for c in (cutouts or []) if c is not None][:3]
+    import pick_cutout
+    cutouts = pick_cutout.drop_similar(cutouts or [])[:3]
     im = Image.new('RGB', (W, H), (62, 66, 44))
     d = ImageDraw.Draw(im)
     random.seed(no)
@@ -76,9 +77,12 @@ def make(no, title_lines, sub, fn, cutouts=None):
         elif n == 2:
             spots = [(left + 115, ty + th // 2 - 15, 470, -6), (right - 110, ty + th // 2 + 10, 450, 5)]
         else:
-            spots = [(left + 75, ty + th // 2 - 30, 360, -6), (right - 70, ty + th // 2 - 20, 350, 5), (mid + 3, ty + th // 2 + 35, 340, -1)]
+            spots = [(left + 75, ty + th // 2 - 30, 360, -6), (right - 70, ty + th // 2 - 20, 350, 5), (mid + 3, ty + th // 2 + 65, 340, -1)]
         for item, (x, y, h, ang) in zip(cutouts, spots):
             h = min(h, 2 * (H - 30 - y), 2 * (y - 18))   # 上下にはみ出さない
-            _shadow_paste(canvas, item, h, (x, y), ang, max_w=2 * (x - (tx + cw - 40)))
+            tw_ = 2 * (x - (tx + cw - 40))
+            if n > 1:
+                tw_ = min(tw_, int(h * 0.62))   # 2点以上は横幅でそろえる＝丈の長さのちがい（コートと上着など）がそのまま見える
+            _shadow_paste(canvas, item, h, (x, y), ang, max_w=tw_)
         im = canvas.convert('RGB')
     im.save(fn)

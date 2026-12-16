@@ -5,6 +5,7 @@ no: 21
 heading: バナナ・リパブリック
 subtitle: 500枚の軍のシャツから始まった店
 items: 164838605,164843736
+banner_items: none
 sources: Banana Republic公式「Banana Republic History」「1978 Spanish Paratrooper Shirt Dress」／Wikipedia「Banana Republic」／Fortune「Banana Republic: Turning khaki into gold」（2013年2月）／Sports Illustrated Vault（1985年8月）／The Christian Science Monitor（1987年11月）／店主が蔵前の古着屋で見た光景
 ---
 いまでは世界中の街で見かける、アメリカの服のブランド「バナナ・リパブリック」。きれいめの通勤服の店、という印象の人も多いかもしれません。けれどこの店の始まりは、各国の軍の放出品でした。
