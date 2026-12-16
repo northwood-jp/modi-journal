@@ -1,2 +1,4 @@
-165671789-khaki http://image.moshimo.com/item_image/0195702012266/1/l.jpg
-# 1797402351
+169621862 http://image.moshimo.com/item_image/0020002001198/1/l.jpg
+169621756 http://image.moshimo.com/item_image/0020002001327/1/l.jpg
+169621960 http://image.moshimo.com/item_image/0020000002578/1/x.jpg
+# 1797402773
