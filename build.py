@@ -129,6 +129,12 @@ def body_html(body):
     return '\n'.join(out)
 
 
+# 記事の一番下に入れる「店主」の紹介（2026-12-18 ケンさんの文。名前は出さない）
+OWNER = ('<aside class="owner">' + ('<img src="/owner.png" alt="MoDi 店主">' if os.path.exists('static/owner.png') else '') +
+         '<div><p class="owner-h">MoDi 店主 監修</p><p>アパレルなどのメーカーを中心にキャリアを重ね、大好きな“軍モノ”を集めたショップ「MoDi」を作りました。'
+         'わかりやすい解説と、お客様に嘘のない値付けがモットーです。ディープなミリタリーの世界を、一緒に楽しんでいただければ幸いです。</p></div></aside>')
+
+
 def layout(title, desc, content, url, image=None):
     og = ('<meta property="og:image" content="%s">' % esc(image)) if image else ''
     return '''<!doctype html>
@@ -163,6 +169,8 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copy('static/style.css', OUT + '/style.css')
+    if os.path.exists('static/owner.png'):
+        shutil.copy('static/owner.png', OUT + '/owner.png')
     for f in ['favicon.ico', 'apple-touch-icon.png', 'modi-hakase.svg', 'dr-modi-icon.png']:
         if os.path.exists('static/' + f):
             shutil.copy('static/' + f, OUT + '/' + f)
@@ -209,7 +217,7 @@ def main():
 <p class="meta">MoDi COLUMN No.%s ・ %s</p><h1>%s</h1>''' + fig.replace('%', '%%') + '''
 <div class="body">%s</div>%s
 <p class="note">※MoDiの商品は、元ネタとなった軍の服のレプリカ・デッドストックで、各ブランドの商品ではありません。</p>
-<div class="more"><h3>あわせて読みたい</h3><ul>%s</ul></div></article>''') % (
+<div class="more"><h3>あわせて読みたい</h3><ul>%s</ul></div>''' + OWNER.replace('%', '%%') + '''</article>''') % (
             img_name, esc(p['title']), esc(p.get('no', '')), p['date_obj'].strftime('%Y.%m.%d'),
             esc(p['title']), body_html(p['body']), sources, more)
         os.makedirs(OUT + '/' + p['slug'], exist_ok=True)
