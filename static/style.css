@@ -59,7 +59,7 @@ main:has(.coords) .intro{padding:8px 0 28px}
 .photo figcaption{font-size:12px;color:#999;text-align:right;margin-top:6px}
 
 .owner{display:flex;gap:16px;align-items:center;margin-top:40px;padding:20px;border:1px solid var(--line);background:#f4f0e6}
-.owner img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.owner img{width:88px;height:88px;border-radius:0;object-fit:cover;flex:none;background:transparent}
 .owner p{margin:0;font-size:13px;line-height:1.8;color:var(--ink)}
 .owner .owner-h{font-size:12px;letter-spacing:.2em;font-weight:700;margin-bottom:6px}
 @media(max-width:600px){.owner{align-items:flex-start}.owner img{width:64px;height:64px}}
