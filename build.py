@@ -309,6 +309,28 @@ document.querySelector('.coords').insertAdjacentElement('afterend',back);})();</
             '<link>%s/coords/</link><description>MoDiのアイテムだけで組んだ着こなし術</description><language>ja</language>%s</channel></rss>' % (SITE, citems))
     json.dump({'posts': feed, 'slides': slides}, open(OUT + '/feed.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
+    # 商品ごとの「MoDi の読み物」（その商品を使った一番新しいコーデと、出てくる一番新しい記事）。GAS が毎日読んで説明文の下に入れる
+    links = {}
+    for p in sorted(posts, key=lambda x: x['date_obj'], reverse=True):
+        for i in p.get('items', []):
+            i = str(i).split('-')[0]
+            links.setdefault(i, {})
+            if 'post' not in links[i]:
+                no = int(p.get('no', 0) or 0)
+                t = p.get('heading', p['title'])
+                links[i]['post'] = {'title': ('No.%d「%s」' % (no, t)) if no else '「%s」' % t, 'url': p['url']}
+    if os.path.exists('static/coords.json'):
+        for c in json.load(open('static/coords.json', encoding='utf-8'))['coords'][::-1]:
+            for it in c.get('items', []):
+                i = str(it.get('id', ''))
+                if not i:
+                    continue
+                links.setdefault(i, {})
+                if 'coord' not in links[i]:
+                    links[i]['coord'] = {'title': 'No.%s「%s」' % (c['id'], c['title']), 'url': SITE + '/coords/#c%s' % c['id']}
+    json.dump({'updated': datetime.datetime.now().isoformat(timespec='seconds'), 'items': links},
+              open(OUT + '/links.json', 'w', encoding='utf-8'), ensure_ascii=False)
+
     # RSSとサイトマップ
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description></item>' % (
         esc(p['title']), p['url'], p['url'], datetime.datetime.combine(p['date_obj'], datetime.time(7, tzinfo=JST)).strftime('%a, %d %b %Y %H:%M:%S +0900'), esc(p['desc']))
