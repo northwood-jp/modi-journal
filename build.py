@@ -131,7 +131,7 @@ def body_html(body):
 
 # 記事の一番下に入れる「店主」の紹介（2026-12-18 ケンさんの文。名前は出さない）
 OWNER = ('<aside class="owner">' + ('<img src="/owner.png" alt="MoDi 店主">' if os.path.exists('static/owner.png') else '') +
-         '<div><p class="owner-h">MoDi 店主 監修</p><p>アパレルなどのメーカーを中心にキャリアを重ね、大好きな“軍モノ”を集めたショップ「MoDi」を作りました。'
+         '<div><p class="owner-h">MoDi 店主 監修</p><p>アパレル業界で20年近く、店頭からモノづくりまでキャリアを重ね、大好きな“軍モノ”を集めたショップ「MoDi」を作りました。'
          'わかりやすい解説と、お客様に嘘のない値付けがモットーです。ディープなミリタリーの世界を、一緒に楽しんでいただければ幸いです。</p></div></aside>')
 
 
